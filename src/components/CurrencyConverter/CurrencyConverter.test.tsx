@@ -1,7 +1,7 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { CurrencyConverter } from './CurrencyConverter';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as axiosModule from '../../api/axios';
+import { CurrencyConverter } from './CurrencyConverter';
 
 vi.mock('../../api/axios');
 
@@ -70,7 +70,7 @@ describe('CurrencyConverter', () => {
       () => {
         expect(screen.getByDisplayValue('1')).toBeInTheDocument();
       },
-      { timeout: 3000 }
+      { timeout: 3000 },
     );
 
     // Wait for conversion to complete
@@ -78,14 +78,14 @@ describe('CurrencyConverter', () => {
       () => {
         expect(screen.getByDisplayValue('123.45')).toBeInTheDocument();
       },
-      { timeout: 3000 }
+      { timeout: 3000 },
     );
   });
 
   it('should show em dash initially before conversion', async () => {
     // Delay the conversion response
     vi.mocked(axiosModule.convertCurrency).mockImplementation(
-      () => new Promise((resolve) => setTimeout(() => resolve(100), 1000))
+      () => new Promise((resolve) => setTimeout(() => resolve(100), 1000)),
     );
 
     render(<CurrencyConverter />);
@@ -108,15 +108,14 @@ describe('CurrencyConverter', () => {
       () => {
         expect(screen.getByDisplayValue('1')).toBeInTheDocument();
       },
-      { timeout: 3000 }
+      { timeout: 3000 },
     );
 
     await waitFor(
       () => {
         expect(screen.getByDisplayValue('85.50')).toBeInTheDocument();
       },
-      { timeout: 3000 }
+      { timeout: 3000 },
     );
   });
 });
-

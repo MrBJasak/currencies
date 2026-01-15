@@ -1,7 +1,7 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
-import { useCurrencyConverter } from './useCurrencyConverter';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as axiosModule from '../api/axios';
+import { useCurrencyConverter } from './useCurrencyConverter';
 
 vi.mock('../api/axios');
 
@@ -172,4 +172,3 @@ describe('useCurrencyConverter', () => {
     expect(usdOption?.disabled).toBe(true);
   });
 });
-

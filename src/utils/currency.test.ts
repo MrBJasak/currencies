@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
-import { mapCurrenciesToOptions, getDisabledOptions } from './currency';
+import { describe, expect, it } from 'vitest';
 import type { Currency } from '../hooks/types';
+import { getDisabledOptions, mapCurrenciesToOptions } from './currency';
 
 describe('currency utils', () => {
   const mockCurrencies: Currency[] = [
