@@ -1,4 +1,5 @@
 import { useConversion } from '../../hooks/useConversion';
+import { useConversionHistory } from '../../hooks/useConversionHistory';
 import { useCurrencyConverter } from '../../hooks/useCurrencyConverter';
 import { CurrencySection } from './CurrencySection/CurrencySection';
 import { SwapButton } from './SwapButton/SwapButton';
@@ -17,6 +18,15 @@ export const CurrencyConverter = () => {
     toCurrencyPrecision,
   } = useCurrencyConverter();
   const { convertedAmount, isLoading } = useConversion({ fromCurrency, toCurrency, amount });
+
+  const { history } = useConversionHistory({
+    from: fromCurrency,
+    to: toCurrency,
+    amount,
+    result: convertedAmount,
+    precision: toCurrencyPrecision,
+    max_history_items: 5,
+  });
 
   const displayValue = isLoading
     ? 'Converting...'
@@ -51,6 +61,19 @@ export const CurrencyConverter = () => {
           isDisplayLoading={isLoading}
         />
       </div>
+
+      {history.length > 0 && (
+        <div className='mt-6'>
+          <h2>Last Conversion</h2>
+          <ul>
+            {history.map((item) => (
+              <li key={item.id}>
+                {item.amount} {item.from} {item.result?.toFixed(item.precision)} {item.to}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };
